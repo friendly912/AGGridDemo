@@ -1,0 +1,56 @@
+import type { ColDef } from 'ag-grid-community';
+
+// Step 1 scope: column list is fixed and matches public.process_demo 1:1.
+// Step 2 will replace this with columns generated from table metadata
+// (see DESIGN_NOTES.md) so this file intentionally stays a flat list for now.
+export const processColumns: ColDef[] = [
+  { field: 'id', headerName: 'ID', width: 90, pinned: 'left' },
+  { field: 'work_order_no', headerName: '作業指示番号', width: 160, pinned: 'left' },
+  { field: 'product_code', headerName: '製品コード', width: 120 },
+  { field: 'product_name', headerName: '製品名', width: 160 },
+  { field: 'customer_code', headerName: '顧客コード', width: 110 },
+  { field: 'customer_name', headerName: '顧客名', width: 180 },
+  { field: 'process_no', headerName: '工程No', width: 90 },
+  { field: 'process_name', headerName: '工程名', width: 110 },
+  { field: 'work_center_code', headerName: '職場コード', width: 110 },
+  { field: 'work_center_name', headerName: '職場名', width: 130 },
+  { field: 'line_no', headerName: 'ライン', width: 90 },
+  { field: 'machine_no', headerName: '機械番号', width: 110 },
+  { field: 'operator_code', headerName: '作業者コード', width: 110 },
+  { field: 'operator_name', headerName: '作業者名', width: 120 },
+  { field: 'lot_no', headerName: 'ロット番号', width: 180 },
+  { field: 'planned_start_date', headerName: '計画開始日', width: 130 },
+  { field: 'planned_end_date', headerName: '計画終了日', width: 130 },
+  { field: 'actual_start_date', headerName: '実績開始日', width: 130 },
+  { field: 'actual_end_date', headerName: '実績終了日', width: 130 },
+  { field: 'planned_qty', headerName: '計画数量', width: 100 },
+  { field: 'completed_qty', headerName: '完了数量', width: 100 },
+  { field: 'defective_qty', headerName: '不良数量', width: 100 },
+  { field: 'yield_rate', headerName: '歩留率(%)', width: 110 },
+  { field: 'status', headerName: 'ステータス', width: 110 },
+  { field: 'priority', headerName: '優先度', width: 90 },
+  { field: 'unit', headerName: '単位', width: 80 },
+  { field: 'setup_time_min', headerName: '段取時間(分)', width: 120 },
+  { field: 'cycle_time_sec', headerName: 'サイクルタイム(秒)', width: 140 },
+  { field: 'standard_time_min', headerName: '標準時間(分)', width: 120 },
+  { field: 'actual_time_min', headerName: '実績時間(分)', width: 120 },
+  { field: 'delay_reason', headerName: '遅延理由', width: 160 },
+  { field: 'material_code', headerName: '資材コード', width: 110 },
+  { field: 'material_name', headerName: '資材名', width: 160 },
+  { field: 'supplier_code', headerName: '仕入先コード', width: 110 },
+  { field: 'supplier_name', headerName: '仕入先名', width: 160 },
+  { field: 'warehouse_location', headerName: '保管場所', width: 110 },
+  { field: 'quality_check_result', headerName: '品質検査結果', width: 120 },
+  { field: 'inspector_name', headerName: '検査担当者', width: 110 },
+  { field: 'remarks', headerName: '備考', width: 220 },
+  { field: 'edi_reference_no', headerName: 'EDI参照番号', width: 200 },
+  { field: 'edi_received_at', headerName: 'EDI受信日時', width: 180 },
+  { field: 'created_at', headerName: '登録日時', width: 180 },
+  { field: 'updated_at', headerName: '更新日時', width: 180 },
+];
+
+export const defaultColDef: ColDef = {
+  sortable: false,
+  filter: false,
+  resizable: true,
+};
