@@ -1,12 +1,14 @@
+import './App.css';
 import { GridExplorer } from './components/GridExplorer';
 
 function App() {
   return (
-    <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <header style={{ padding: '12px 16px', borderBottom: '1px solid #e5e7eb' }}>
-        <h1 style={{ fontSize: 18, margin: 0 }}>工程管理データグリッド</h1>
+    <div className="app">
+      <header className="app-header">
+        <h1 className="app-title">工程管理データグリッド</h1>
+        <span className="app-subtitle">Supabase連携プロトタイプ</span>
       </header>
-      <main style={{ flex: 1, minHeight: 0 }}>
+      <main className="app-body">
         <GridExplorer />
       </main>
     </div>

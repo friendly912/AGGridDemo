@@ -4,13 +4,33 @@ import { AllCommunityModule, ModuleRegistry, themeQuartz, type ColDef } from 'ag
 import { supabase } from '../lib/supabaseClient';
 import { defaultColDef } from '../lib/columns';
 import { tableOptions } from '../lib/tables';
+import './GridExplorer.css';
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
+const gridTheme = themeQuartz.withParams({
+  accentColor: '#2563eb',
+  borderColor: '#e2e8f0',
+  borderRadius: 6,
+  wrapperBorderRadius: 0,
+  headerTextColor: '#475569',
+  headerFontWeight: 600,
+  headerFontSize: 12,
+  fontFamily: 'inherit',
+  cellFontFamily: 'inherit',
+  rowHoverColor: '#eff6ff',
+  oddRowBackgroundColor: '#fafbfc',
+  spacing: 6,
+});
+
 type Row = Record<string, unknown>;
 
+function toHeaderName(field: string): string {
+  return field.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 function columnsFromRow(row: Row): ColDef[] {
-  return Object.keys(row).map((field) => ({ field, width: 150 }));
+  return Object.keys(row).map((field) => ({ field, headerName: toHeaderName(field), width: 150 }));
 }
 
 export function GridExplorer() {
@@ -49,20 +69,14 @@ export function GridExplorer() {
   }, [selectedTable]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 12,
-          padding: '8px 16px',
-          fontSize: 14,
-          color: '#374151',
-        }}
-      >
-        <label htmlFor="table-select">表示テーブル:</label>
+    <div className="grid-card">
+      <div className="grid-toolbar">
+        <label htmlFor="table-select" className="grid-toolbar-label">
+          表示テーブル
+        </label>
         <select
           id="table-select"
+          className="grid-select"
           value={selectedTable}
           onChange={(e) => setSelectedTable(e.target.value)}
         >
@@ -72,11 +86,13 @@ export function GridExplorer() {
             </option>
           ))}
         </select>
-        <span>{status === 'loading' ? '読み込み中...' : `${rows.length.toLocaleString()} 件表示中`}</span>
+        <span className={`grid-row-count${status === 'loading' ? ' is-loading' : ''}`}>
+          {status === 'loading' ? '読み込み中...' : `${rows.length.toLocaleString()} 件表示中`}
+        </span>
       </div>
-      <div style={{ flex: 1, minHeight: 0 }}>
+      <div className="grid-canvas">
         {status === 'error' ? (
-          <div style={{ padding: 24, color: '#b91c1c' }}>
+          <div className="grid-error">
             <p>Supabaseからのデータ取得に失敗しました。</p>
             <p>
               対応するSQL(<code>supabase/seed_demo.sql</code> /{' '}
@@ -86,7 +102,7 @@ export function GridExplorer() {
           </div>
         ) : (
           <AgGridReact
-            theme={themeQuartz}
+            theme={gridTheme}
             rowData={rows}
             columnDefs={columnDefs}
             defaultColDef={defaultColDef}
