@@ -25,6 +25,33 @@
   color: var(--color-text-muted);
 }
 
+.app-nav {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.app-nav-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.app-nav-btn:hover {
+  background: var(--color-bg);
+}
+
+.app-nav-btn.is-active {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
 .app-body {
   flex: 1;
   min-height: 0;
